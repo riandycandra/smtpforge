@@ -12,12 +12,8 @@ const nextConfig: NextConfig = {
         destination: `${apiTarget}/api/:path*`,
       },
       {
-        source: '/docs',
-        destination: `${apiTarget}/docs/index.html`,
-      },
-      {
         source: '/docs/',
-        destination: `${apiTarget}/docs/index.html`,
+        destination: `${apiTarget}/docs/`,
       },
       {
         source: '/docs/:path*',

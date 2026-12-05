@@ -4,7 +4,14 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const token = request.cookies.get('admin_token')?.value;
   const pathname = request.nextUrl.pathname;
-  
+
+  if (pathname === '/docs') {
+    return NextResponse.redirect(new URL('/docs/', request.url), { status: 307 });
+  }
+  if (pathname.startsWith('/docs/')) {
+    return NextResponse.next();
+  }
+
   const isDashboard = pathname.startsWith('/dashboard');
   const isChangePassword = pathname === '/change-password';
   const isLogin = pathname === '/login';
@@ -35,5 +42,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/login', '/dashboard/:path*', '/change-password'],
+  matcher: ['/docs', '/login', '/dashboard/:path*', '/change-password'],
 };
